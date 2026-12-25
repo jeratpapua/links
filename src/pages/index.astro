@@ -1,0 +1,64 @@
+---
+import LinkSection from "../components/LinkSection.astro";
+import { linkGroups } from "../data/links";
+import { site } from "../data/site";
+import GithubOutlineIcon from "../icons/github-outline.svg";
+import MapPinIcon from "../icons/map-pin.svg";
+import Layout from "../layouts/Layout.astro";
+
+// Keep hyphenated words such as "hak-hak" on one line
+const aboutParts = site.about.split(/(\S+-\S+)/);
+const year = new Date().getFullYear();
+---
+
+<Layout>
+  <main class="w-full max-w-xl rounded-xl bg-white px-4 py-8 shadow sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <header class="mx-auto text-center">
+      <h1>
+        <img
+          src="/assets/logo-jerat-papua.png"
+          alt="Logo JERAT Papua"
+          width="960"
+          height="237"
+          class="mx-auto w-full max-w-sm"
+        />
+      </h1>
+      <p class="mt-6 text-balance">
+        {aboutParts.map((part) =>
+          part.includes("-") ? (
+            <span class="whitespace-nowrap">{part}</span>
+          ) : (
+            part
+          ),
+        )}
+      </p>
+      <p class="mt-4 text-[15px] text-balance text-neutral-500 sm:mt-3 sm:text-sm">
+        <MapPinIcon
+          class="mr-[0.3em] inline size-[1.1em] align-[-0.18em]"
+          aria-hidden="true"
+        />
+        {site.address}
+      </p>
+    </header>
+
+    <div class="mx-auto mt-8 flex flex-col gap-8">
+      {linkGroups.map((group) => (
+        <LinkSection {...group} />
+      ))}
+    </div>
+
+    <footer class="mt-12 text-center text-sm text-neutral-600">
+      <p class="mb-2">✨ Suka dengan tampilan ini? Halaman ini open source!</p>
+      <a
+        href={site.repository}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center rounded bg-neutral-800 px-3 py-1 text-white transition-colors duration-200 hover:bg-neutral-700"
+      >
+        <GithubOutlineIcon class="mr-1 size-3" aria-hidden="true" />
+        Gunakan Template
+      </a>
+      <p class="mt-8">&copy; {year} Jaringan Masyarakat Papua</p>
+    </footer>
+  </main>
+</Layout>

@@ -1,0 +1,15 @@
+---
+import type { LinkGroup } from '../data/links';
+import LinkButton from './LinkButton.astro';
+
+type Props = LinkGroup;
+
+const { title, links } = Astro.props;
+---
+
+<section>
+  <h2 class="mb-3 text-xs font-semibold tracking-widest text-neutral-400 uppercase">{title}</h2>
+  <div class="grid grid-cols-1 gap-4">
+    {links.map((link) => <LinkButton {...link} />)}
+  </div>
+</section>
