@@ -2,8 +2,6 @@
 
 The official links page of JERAT Papua (Jaringan Masyarakat Papua), an NGO working on indigenous peoples' advocacy, ecological justice and collective rights in Papua.
 
-**Live site:** [links.jeratpapua.org](https://links.jeratpapua.org)
-
 ![Preview of the links page](public/assets/preview.png)
 
 ## Tech Stack
