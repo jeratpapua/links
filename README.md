@@ -15,8 +15,8 @@ The official links page of JERAT Papua (Jaringan Masyarakat Papua), an NGO worki
 You need [Node.js](https://nodejs.org) 22.23.4 or later and [pnpm](https://pnpm.io).
 
 ```sh
-git clone https://github.com/jeratpapua/links.jeratpapua.org.git
-cd links.jeratpapua.org
+git clone https://github.com/jeratpapua/links.git
+cd links
 pnpm install
 pnpm dev
 ```

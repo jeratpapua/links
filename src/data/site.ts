@@ -7,5 +7,5 @@ export const site = {
   about:
     'JERAT Papua adalah lembaga swadaya masyarakat yang berfokus pada advokasi masyarakat adat, keadilan ekologis dan pengakuan hak-hak kolektif masyarakat adat.',
   address: 'Jln. Ifar. No. 5, Kelurahan Yobe, Distrik Abepura, Kota Jayapura',
-  repository: 'https://github.com/jeratpapua/links.jeratpapua.org',
+  repository: 'https://github.com/jeratpapua/links',
 };
