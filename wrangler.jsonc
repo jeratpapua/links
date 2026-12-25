@@ -1,0 +1,9 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard
+  "name": "links",
+  "compatibility_date": "2026-12-17",
+  // Static site: serve the Astro build output, no Worker script needed
+  "assets": {
+    "directory": "./dist"
+  }
+}
