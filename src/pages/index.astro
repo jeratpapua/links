@@ -1,64 +1,94 @@
 ---
-import LinkSection from "../components/LinkSection.astro";
-import { linkGroups } from "../data/links";
-import { site } from "../data/site";
-import GithubOutlineIcon from "../icons/github-outline.svg";
-import MapPinIcon from "../icons/map-pin.svg";
-import Layout from "../layouts/Layout.astro";
+import { Image } from 'astro:assets';
+import leaf from '../assets/leaf.png';
+import Cover from '../components/Cover.astro';
+import { linkGroups } from '../data/links';
+import { site } from '../data/site';
+import ChevronIcon from '../icons/chevron-right.svg';
+import MapPinIcon from '../icons/map-pin.svg';
+import Layout from '../layouts/Layout.astro';
+
+const [website, contact, social, openSource] = linkGroups;
+
+// Short labels for the three contact buttons
+const [whatsapp, email, phone] = contact.links;
+const actions = [
+  { ...whatsapp, short: 'WhatsApp', primary: true },
+  { ...email, short: 'Email', primary: false },
+  { ...phone, short: 'Telepon', primary: false },
+];
+const links = [...website.links, ...social.links, ...openSource.links];
 
 // Keep hyphenated words such as "hak-hak" on one line
 const aboutParts = site.about.split(/(\S+-\S+)/);
 const year = new Date().getFullYear();
 ---
 
-<Layout>
-  <main class="w-full max-w-xl rounded-xl bg-white px-4 py-8 shadow sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-    <header class="mx-auto text-center">
-      <h1>
-        <img
-          src="/assets/logo-jerat-papua.png"
-          alt="Logo JERAT Papua"
-          width="960"
-          height="237"
-          class="mx-auto w-full max-w-sm"
-        />
-      </h1>
-      <p class="mt-6 text-balance">
-        {aboutParts.map((part) =>
-          part.includes("-") ? (
-            <span class="whitespace-nowrap">{part}</span>
-          ) : (
-            part
-          ),
-        )}
+<Layout bodyClass="bg-white text-forest">
+  <Cover class="mx-auto w-full max-w-3xl md:rounded-b-2xl" sizes="(min-width: 48rem) 48rem, 100vw" />
+
+  <main class="mx-auto w-full max-w-lg px-5 pb-10">
+    <header>
+      <span class="relative -mt-12 grid size-24 place-items-center rounded-full border-4 border-white bg-mist">
+        <Image src={leaf} alt="" width={68} densities={[1, 2, 3]} loading="eager" class="w-17" />
+      </span>
+      <h1 class="mt-3 text-xl font-semibold">{site.fullName}</h1>
+      <p class="mt-2 text-[15px] text-pretty text-forest/80">
+        {aboutParts.map((part) => (part.includes('-') ? <span class="whitespace-nowrap">{part}</span> : part))}
       </p>
-      <p class="mt-4 text-[15px] text-balance text-neutral-500 sm:mt-3 sm:text-sm">
-        <MapPinIcon
-          class="mr-[0.3em] inline size-[1.1em] align-[-0.18em]"
-          aria-hidden="true"
-        />
-        {site.address}
+      <p class="mt-3 flex gap-1.5 text-sm text-forest/75">
+        <MapPinIcon class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <span class="text-pretty">{site.address}</span>
       </p>
     </header>
 
-    <div class="mx-auto mt-8 flex flex-col gap-8">
-      {linkGroups.map((group) => (
-        <LinkSection {...group} />
-      ))}
+    <div class="mt-5 grid grid-cols-3 gap-2">
+      {
+        actions.map(({ href, short, label, icon: Icon, primary }) => (
+          <a
+            href={href}
+            target={href.startsWith('https://') ? '_blank' : undefined}
+            rel={href.startsWith('https://') ? 'noopener' : undefined}
+            title={label}
+            class:list={[
+              'flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 text-sm font-semibold outline-offset-2 outline-leaf transition-colors focus-visible:outline-2',
+              primary ? 'bg-leaf text-white hover:bg-forest' : 'bg-mist text-leaf hover:bg-leaf hover:text-white',
+            ]}
+          >
+            <Icon class="size-5" aria-hidden="true" />
+            {short}
+          </a>
+        ))
+      }
     </div>
 
-    <footer class="mt-12 text-center text-sm text-neutral-600">
-      <p class="mb-2">✨ Suka dengan tampilan ini? Halaman ini open source!</p>
+    <ul class="mt-6 divide-y divide-forest/10 border-y border-forest/10">
+      {
+        links.map(({ label, href, icon: Icon }) => (
+          <li>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener"
+              class="group flex items-center gap-4 py-4 text-[15px] font-medium outline-leaf transition-colors hover:text-leaf focus-visible:outline-2"
+            >
+              <Icon class="size-5 shrink-0 text-leaf" aria-hidden="true" />
+              <span class="flex-1">{label}</span>
+              <ChevronIcon class="size-4 shrink-0 text-forest/40 group-hover:text-leaf" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <footer class="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-forest/75">
+      <p class="py-1">&copy; {year} {site.fullName}</p>
       <a
         href={site.repository}
         target="_blank"
         rel="noopener"
-        class="inline-flex items-center rounded bg-neutral-800 px-3 py-1 text-white transition-colors duration-200 hover:bg-neutral-700"
+        class="py-1 underline underline-offset-4 outline-leaf hover:text-leaf focus-visible:outline-2">Gunakan template ini</a
       >
-        <GithubOutlineIcon class="mr-1 size-3" aria-hidden="true" />
-        Gunakan Template
-      </a>
-      <p class="mt-8">&copy; {year} Jaringan Masyarakat Papua</p>
     </footer>
   </main>
 </Layout>

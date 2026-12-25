@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../assets/cover-papua-yang-adil.png';
+
+interface Props {
+  class?: string;
+  /** Displayed width, so the browser downloads the right size */
+  sizes: string;
+}
+
+const { class: className, sizes } = Astro.props;
+---
+
+<Image
+  src={cover}
+  alt="Foto hutan dengan tulisan “Bersama Masyarakat Adat Membangun Papua yang Adil”"
+  widths={[480, 800, 1200, 1600]}
+  sizes={sizes}
+  loading="eager"
+  fetchpriority="high"
+  class:list={['aspect-5/2 object-cover object-top', className]}
+/>

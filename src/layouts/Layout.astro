@@ -3,6 +3,15 @@ import { Font } from 'astro:assets';
 import { site } from '../data/site';
 import '../styles/global.css';
 
+interface Props {
+  /** Classes for <body>, replacing the default centred layout */
+  bodyClass?: string;
+}
+
+const {
+  bodyClass = 'flex min-h-screen items-center justify-center bg-neutral-100 p-4',
+} = Astro.props;
+
 const url = new URL(Astro.url.pathname, Astro.site);
 const previewImage = new URL('/assets/preview.png', Astro.site);
 ---
@@ -41,7 +50,7 @@ const previewImage = new URL('/assets/preview.png', Astro.site);
 
     <Font cssVariable="--font-plus-jakarta-sans" preload />
   </head>
-  <body class="flex min-h-screen items-center justify-center bg-neutral-100 p-4">
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>

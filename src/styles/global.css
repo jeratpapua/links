@@ -3,3 +3,10 @@
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans);
 }
+
+/* Greens taken from the logo */
+@theme {
+  --color-forest: #05301a;
+  --color-leaf: #006400;
+  --color-mist: #e9f2e4;
+}

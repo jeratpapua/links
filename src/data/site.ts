@@ -1,5 +1,6 @@
 export const site = {
   name: 'JERAT Papua',
+  fullName: 'Jaringan Masyarakat Papua',
   title: 'JERAT Papua - Jaringan Masyarakat Papua',
   description:
     'Temukan seluruh kanal resmi JERAT Papua dalam satu wadah. Silakan terhubung dengan kami melalui media sosial dan platform resmi lainnya.',
